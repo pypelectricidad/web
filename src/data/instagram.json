@@ -1,5 +1,11 @@
 [
   {
+    "shortcode": "DgN0FIrBrDJ",
+    "date": "26 Nov 2026",
+    "isVideo": true,
+    "caption": "En tu tablero hay dos dispositivos de seguridad eléctrica que conviven uno al lado del otro. Mucha gente cree que hacen lo mismo, incluso se parecen. Pero NO hacen lo mismo."
+  },
+  {
     "shortcode": "DgAjk-ylik4",
     "date": "21 Nov 2026",
     "isVideo": false,
@@ -52,11 +58,5 @@
     "date": "21 Sep 2026",
     "isVideo": true,
     "caption": "El sábado pasado compartimos una capacitación sobre Vida Saludable, Alimentación Saludable y control de presión arterial y riesgo cardiovascular."
-  },
-  {
-    "shortcode": "DdZf2E5Md4n",
-    "date": "17 Sep 2026",
-    "isVideo": true,
-    "caption": "Buscás un tubo fluorescente?"
   }
 ]
