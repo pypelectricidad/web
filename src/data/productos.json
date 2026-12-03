@@ -5555,42 +5555,6 @@
     "sourceUrl": "https://www.pypelectricidad.com.ar/product-page/portalámpara-de-cerámica-e40"
   },
   {
-    "slug": "gabinete-estanco-con-bandeja-300-x-300-mm-1",
-    "name": "Gabinete estanco con bandeja 300 x 300 mm",
-    "description": "<p>El gabinete estanco con bandeja está diseñado para facilitar la integración de tableros seccionales de distribución eléctrica. Es especialmente adecuado cuando se requiere una amplia cantidad de circuitos de salida, organizados mediante elementos con modulación DIN. Esto permite una completa integración de aparatos de protección, comando y automatización.</p><p>Está especialmente concebido para adaptarse a los nuevos diseños arquitectónicos y satisfacer las diversas demandas del mercado de la construcción en general. Gracias a su elegante diseño, puede instalarse en una amplia gama de entornos, desde grandes obras arquitectónicas como centros comerciales y edificios de oficinas, hasta áreas públicas de edificios comerciales, edificios residenciales, escuelas, universidades, hospitales, industrias y más.</p><p>&nbsp;</p><p>*Imagen a modo ilustrativo</p>",
-    "options": [
-      {
-        "name": "Profundidad",
-        "selections": [
-          {
-            "id": 1,
-            "value": "100"
-          },
-          {
-            "id": 2,
-            "value": "150"
-          },
-          {
-            "id": 3,
-            "value": "225"
-          },
-          {
-            "id": 4,
-            "value": "300"
-          }
-        ]
-      }
-    ],
-    "images": [
-      "gabinete-estanco-con-bandeja-300-x-300-mm-1-0.png"
-    ],
-    "categories": [
-      "Gabinete Estanco con Bandeja"
-    ],
-    "family": "gabinetes-tableros",
-    "sourceUrl": "https://www.pypelectricidad.com.ar/product-page/gabinete-estanco-con-bandeja-300-x-300-mm-1"
-  },
-  {
     "slug": "galponera-led-colgante",
     "name": "Galponera LED Colgante",
     "description": "<p>Fabricadas con cuerpo de aluminio inyectado de alta calidad en una sola pieza. Eficiente disipación del calor que maximiza su vida útil.</p><ul>\t<li>Vida útil: 40000 horas</li>\t<li>Grado de protección: IP65</li>\t<li>Color: 6000 k</li></ul>",

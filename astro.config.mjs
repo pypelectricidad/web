@@ -10,6 +10,11 @@ export default defineConfig({
   site: 'https://pypelectricidad.com.ar',
   base: '/',
   output: 'static',
+  // Productos duplicados heredados de la migración WP (-N, copia-de-*)
+  redirects: {
+    '/tienda/gabinete-estanco-con-bandeja-300-x-300-mm-1': '/tienda/gabinete-estanco-con-bandeja-300-x-300-mm',
+    '/en/catalog/gabinete-estanco-con-bandeja-300-x-300-mm-1': '/en/catalog/gabinete-estanco-con-bandeja-300-x-300-mm',
+  },
   integrations: [
     tailwind(),
     sitemap({
