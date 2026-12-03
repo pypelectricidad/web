@@ -14,6 +14,10 @@ export default defineConfig({
   redirects: {
     '/tienda/gabinete-estanco-con-bandeja-300-x-300-mm-1': '/tienda/gabinete-estanco-con-bandeja-300-x-300-mm',
     '/en/catalog/gabinete-estanco-con-bandeja-300-x-300-mm-1': '/en/catalog/gabinete-estanco-con-bandeja-300-x-300-mm',
+    '/tienda/copia-de-conector-de-cobre-tipo-c': '/tienda/conector-de-cobre-tipo-c',
+    '/en/catalog/copia-de-conector-de-cobre-tipo-c': '/en/catalog/conector-de-cobre-tipo-c',
+    '/tienda/copia-para-bornera-de-distribucion': '/tienda/caja-para-bornera-de-distribucion',
+    '/en/catalog/copia-para-bornera-de-distribucion': '/en/catalog/caja-para-bornera-de-distribucion',
   },
   integrations: [
     tailwind(),
