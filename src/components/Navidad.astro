@@ -1,0 +1,143 @@
+---
+// Decoración navideña del sitio.
+// Se activa automáticamente del 8 de diciembre al 6 de enero (hora local del
+// visitante). Para previsualizar fuera de temporada: agregar ?navidad a la URL
+// (?navidad=0 fuerza desactivado en temporada).
+---
+
+<style is:global>
+  /* --- Decoraciones del logo (Header) --- */
+  .xmas-deco {
+    display: none;
+    position: absolute;
+    pointer-events: none;
+  }
+  html.xmas .xmas-deco {
+    display: block;
+  }
+  .xmas-hat {
+    left: 68.9%;
+    top: 11.9%;
+    width: 23.3%;
+    transform-origin: 70% 85%;
+    animation: xmas-hat-rock 3.6s ease-in-out infinite alternate;
+  }
+  /* Cola caída + pompón del gorro */
+  .xmas-pom {
+    left: 80.5%;
+    top: 11.8%;
+    width: 13.3%;
+    transform-origin: 30% 5%;
+    animation: xmas-pom-sway 3.6s ease-in-out 0.4s infinite alternate;
+  }
+  @keyframes xmas-pom-sway {
+    from { transform: rotate(3deg); }
+    to { transform: rotate(-3deg); }
+  }
+  .xmas-ornament {
+    left: 11.5%;
+    top: -2%;
+    width: 11%;
+    transform-origin: 50% 0;
+    animation: xmas-swing 2.8s ease-in-out infinite alternate;
+  }
+  /* Tapa el círculo del isotipo: la lamparita lo reemplaza */
+  .xmas-ballmask {
+    left: 11.6%;
+    top: 35%;
+    width: 10.8%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #0f1620;
+  }
+  @keyframes xmas-swing {
+    from { transform: rotate(6deg); }
+    to { transform: rotate(-6deg); }
+  }
+  @keyframes xmas-hat-rock {
+    from { transform: rotate(1.5deg) translateY(0); }
+    to { transform: rotate(-2deg) translateY(-2%); }
+  }
+
+  /* --- Guirnalda de luces bajo el header --- */
+  .xmas-garland {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 24px;
+    pointer-events: none;
+  }
+  html.xmas .xmas-garland {
+    display: block;
+  }
+  .xmas-wire {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .xmas-bulb {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.18);
+    animation: xmas-twinkle 1.5s ease-in-out infinite alternate;
+  }
+  .xmas-bulb::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 6px 1px currentColor;
+  }
+  @keyframes xmas-twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .xmas-deco,
+    .xmas-bulb {
+      animation: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var q = new URLSearchParams(location.search).get('navidad');
+    if (q === '0') localStorage.removeItem('xmas-preview');
+    else if (q !== null) localStorage.setItem('xmas-preview', '1');
+    var now = new Date();
+    var m = now.getMonth();
+    var day = now.getDate();
+    var inSeason = (m === 11 && day >= 8) || (m === 0 && day <= 6);
+    var preview = localStorage.getItem('xmas-preview') === '1';
+    var active = (inSeason || preview) && q !== '0';
+    if (!active) return;
+    document.documentElement.classList.add('xmas');
+    // Scrollbar bastón de caramelo: se inyecta por JS porque Chrome no
+    // re-evalúa ::-webkit-scrollbar cuando cambia una clase en <html>
+    var st = document.createElement('style');
+    st.textContent =
+      '::-webkit-scrollbar-thumb{border-width:1px;' +
+      'background:repeating-linear-gradient(60deg,#d0342c 0 4px,#f4f1ea 4px 8px)}' +
+      '::-webkit-scrollbar-thumb:hover{' +
+      'background:repeating-linear-gradient(60deg,#e04a3c 0 4px,#fff 4px 8px)}';
+    document.head.appendChild(st);
+    var link = document.querySelector('link[rel~="icon"]');
+    if (link) {
+      link.type = 'image/png';
+      link.href = link.href.replace(/favicon\.svg.*$/, 'favicon-navidad.png');
+    }
+  })();
+</script>

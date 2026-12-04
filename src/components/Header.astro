@@ -52,7 +52,13 @@ const otherUrl = `${otherBase}${pathRemainder}`;
   <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 md:px-6">
     <!-- Logo oficial -->
     <a href={base} class="group flex items-center">
-      <img src={`${rawBaseClean}images/logo-pyp-white.png`} alt="PyP Electricidad S.R.L." class="h-10 w-auto transition-opacity group-hover:opacity-80 md:h-12" />
+      <span class="relative inline-block">
+        <img src={`${rawBaseClean}images/logo-pyp-white.png`} alt="PyP Electricidad S.R.L." class="h-10 w-auto transition-opacity group-hover:opacity-80 md:h-12" />
+        <span class="xmas-deco xmas-ballmask" aria-hidden="true"></span>
+        <img src={`${rawBaseClean}images/navidad/guirnalda.png`} alt="" aria-hidden="true" class="xmas-deco xmas-ornament" />
+        <img src={`${rawBaseClean}images/navidad/gorro.png`} alt="" aria-hidden="true" class="xmas-deco xmas-hat" />
+        <img src={`${rawBaseClean}images/navidad/bonete.png`} alt="" aria-hidden="true" class="xmas-deco xmas-pom" />
+      </span>
     </a>
 
     <!-- Nav desktop -->
@@ -121,6 +127,21 @@ const otherUrl = `${otherBase}${pathRemainder}`;
       {t.solicitarPresupuesto}
     </a>
   </nav>
+
+  <!-- Guirnalda navideña (visible solo en temporada, ver Navidad.astro) -->
+  <div class="xmas-garland" aria-hidden="true">
+    <div class="xmas-wire"></div>
+    {Array.from({ length: 26 }).map((_, i) => {
+      const len = [12, 18, 9, 15, 11, 19, 8, 16, 13, 20, 10, 15, 9, 18, 12, 16, 8, 19, 11, 15, 10, 18, 9, 14, 12, 17][i];
+      const color = ['#FCED04', '#188EF3', '#ffffff'][i % 3];
+      return (
+        <span
+          class="xmas-bulb"
+          style={`left:${(i + 0.5) * (100 / 26)}%; height:${len}px; color:${color}; animation-delay:${(i % 8) * 0.27}s`}
+        />
+      );
+    })}
+  </div>
 </header>
 
 <script is:inline>
