@@ -37,6 +37,14 @@ Requiere el teléfono del vendedor cargado en el panel (sección Vendedores, for
 ### Usuarios y flujo del panel
 Roles: `recepcion` (carga pedidos: texto pegado de WhatsApp + adjuntos Excel/PDF/captura), `coordinador` (asigna a vendedores, aprueba cotizaciones) y `vendedor` (ve solo sus asignados, cotiza en su sistema y adjunta el PDF). Estados: `pendiente` → `asignada` → `en_proceso` → `por_revisar` → `cotizada` → `enviada` → `facturada` → `remitida` (+ `descartada`). Campo `facturacion`: consumidor final lo cierra el vendedor; Factura A la confirma el coordinador (hook `validate_facturacion`). Usuarios seed en `scripts/pb-setup.mjs` — cambiar contraseñas antes de producción.
 
+## Verificación de seguridad periódica
+`scripts/security-check.mjs` audita el sitio en producción (stdlib Node, sin deps): TLS/vencimiento de cert, redirect HTTP→HTTPS, DNS (A records GitHub Pages, CAA), archivos sensibles expuestos, sitemap/páginas clave, mixed content e integridad, secretos en assets publicados, indexación del panel, túnel Cloudflare + webhook Meta, auth de pyp-pic, `npm audit` y secretos commiteados en el repo.
+
+- **GitHub Actions** (`.github/workflows/security-check.yml`): semanal lunes 08:00 ART + `workflow_dispatch`. Ante fallos abre/actualiza un issue con label `security-check` y avisa a n8n. Requiere el secret `SECURITY_ALERT_WEBHOOK_URL` del repo.
+- **Corrida LAN** (incluye PocketBase `/api/health`, reglas anónimas de colecciones, n8n `/healthz`, pyp-pic): `node scripts/security-check.mjs --lan` o `scripts\security-check-lan.cmd` programado en Task Scheduler (`schtasks /create /tn "PyP Security Check" /sc weekly /d MON /st 09:00 /tr "\"C:\Users\mevan\web\scripts\security-check-lan.cmd\""`).
+- Salida: `security-report.json` (gitignored), exit 1 si hay FAIL. Lee `SECURITY_ALERT_WEBHOOK_URL`, `PANEL_URL`, `N8N_LAN_URL`, `PYP_PIC_LAN_URL` de `.env`.
+- Alertas: workflow n8n `PyP - Security Alerts` (id `eXPmpRavRl2rSpad`), `POST https://webhook.pypelectricidad.com.ar/webhook/pyp-security?key=<secreto>` → Telegram (chat_id Franco).
+
 ## Configuración del Entorno
 Ver `.env.example`. Sin variables, el panel corre en modo demo.
 

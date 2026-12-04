@@ -1,0 +1,64 @@
+name: Security Check
+
+on:
+  schedule:
+    - cron: '0 11 * * 1' # lunes 08:00 ART
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run security checks
+        id: check
+        env:
+          SECURITY_ALERT_WEBHOOK_URL: ${{ secrets.SECURITY_ALERT_WEBHOOK_URL }}
+        run: node scripts/security-check.mjs --json security-report.json --verbose
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-report
+          path: security-report.json
+          retention-days: 90
+
+      - name: Open or update GitHub issue on failures
+        if: failure() && steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DATE=$(date +%Y-%m-%d)
+          FAILS=$(node -e "const r=require('./security-report.json');console.log(r.checks.filter(c=>c.status==='fail').map(c=>'- **'+c.id+'**: '+c.name+' — '+c.detail).join('\n'))")
+          WARNS=$(node -e "const r=require('./security-report.json');console.log(r.checks.filter(c=>c.status==='warn').map(c=>'- '+c.id+': '+c.detail).join('\n'))")
+          BODY="## Security check falló — $DATE
+          
+          ### Fallos
+          $FAILS
+          
+          ### Warnings
+          $WARNS
+          
+          Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --label security-check --state open --json number --jq '.[0].number' || true)
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            echo "$BODY" | gh issue create --repo "$GITHUB_REPOSITORY" --title "Security check: fallos detectados ($DATE)" --label security-check --body-file -
+          fi

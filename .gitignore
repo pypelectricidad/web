@@ -43,3 +43,7 @@ pb/
 .n8n-api-key.txt
 .wa-token.txt
 .wa-app-secret.txt
+
+# reporte local del security-check
+security-report.json
+security-check.log

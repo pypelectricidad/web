@@ -24,3 +24,4 @@
 - `pyp-n8n`: operación del n8n de PyP en Coolify (`.devin/skills/pyp-n8n/`); workflows WhatsApp/Telegram, webhook Meta, túnel Cloudflare, SSH a la VM, depuración de ejecuciones.
 - `pyp-empleados`: padrón de empleados en Postgres (`.devin/skills/pyp-empleados/`); tablas `emp_*`, roles/permisos por cargo, alta/baja y exportación CSV.
 - `react-tools`, `devin-cli`, `declarative-repo-setup`, `upload-secrets`: utilidades varias.
+- `security-check`: `scripts/security-check.mjs` audita seguridad del sitio (TLS/DNS/exposición/secretos/npm audit + LAN con `--lan`); corre semanal por GitHub Actions y avisa a n8n→Telegram. Ver README «Verificación de seguridad periódica».

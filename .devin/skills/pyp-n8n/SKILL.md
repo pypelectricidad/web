@@ -36,6 +36,7 @@ Todo lo que sigue está verificado en producción (oct–nov 2026).
 |---|---|---|
 | `WhatsApp PyP - Herramientas` | `pypHerramientas001a` | Webhook Meta `GET/POST /webhook/pyp-agentes` |
 | `Telegram Bot PyP - Registro de visitas` | `teOidtZ2PvbqPyjn` | Schedule trigger (polling `getUpdates`) |
+| `PyP - Security Alerts` | `eXPmpRavRl2rSpad` | Webhook `POST /webhook/pyp-security?key=<secreto>` → valida key → Telegram sendMessage (chat_id 715483781). Lo llama `scripts/security-check.mjs` del repo web (GitHub Actions semanal + corrida LAN); el secreto vive en GitHub secret `SECURITY_ALERT_WEBHOOK_URL` y en `.env` local. |
 
 - Artefactos fuente en `pyp-pic/scripts/`: `gen-n8n-herramientas.mjs` (genera `n8n-herramientas-workflow.json`, 74 nodos) y `n8n-telegram-workflow.json`.
 - Tablas: `her_*` (herramientas) y `bot_*` (telegram) — separadas a propósito, no mezclar.
