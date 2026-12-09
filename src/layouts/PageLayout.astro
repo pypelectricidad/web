@@ -11,6 +11,7 @@ export interface Props {
   pageSubtitle?: string;
   image?: string;
   locale?: Locale;
+  noindex?: boolean;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   pageSubtitle = '',
   image = '',
   locale = 'es',
+  noindex = false,
 } = Astro.props;
 
 const rawBase = import.meta.env.BASE_URL ?? '/';
@@ -28,7 +30,7 @@ const base = locale === 'es' ? rawBaseClean : `${rawBaseClean}en/`;
 const img = (name: string) => `${rawBaseClean}images/${name}`;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} noindex={noindex}>
   <Header locale={locale} />
 
   <!-- Subheader con título de página -->

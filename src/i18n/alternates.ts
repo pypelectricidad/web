@@ -40,7 +40,8 @@ export function getAlternatePaths(pathname: string): { es: string; en: string } 
       return { es: `/blog/${esSlug}/`, en: `/en/blog/${slug}/` };
     }
     if (first === 'catalog' && slug) {
-      return { es: `/tienda/${slug}/`, en: `/en/catalog/${slug}/` };
+      // Páginas de producto EN son noindex (contenido ES sin traducir): sin par hreflang
+      return null;
     }
     const esFirst = EN_TO_ES_SECTION[first] ?? first;
     return { es: `/${esFirst}/`, en: `/en/${first}/` };
@@ -53,7 +54,8 @@ export function getAlternatePaths(pathname: string): { es: string; en: string } 
     return { es: `/blog/${slug}/`, en: `/en/blog/${enSlug}/` };
   }
   if (first === 'tienda' && slug) {
-    return { es: `/tienda/${slug}/`, en: `/en/catalog/${slug}/` };
+    // Su par /en/catalog/<slug> es noindex: la página ES va sin hreflang
+    return null;
   }
   const enFirst = ES_TO_EN_SECTION[first] ?? first;
   return { es: `/${first}/`, en: `/en/${enFirst}/` };

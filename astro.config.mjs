@@ -28,6 +28,8 @@ export default defineConfig({
         !page.includes('/product-page/') &&
         !page.includes('/category/') &&
         !page.endsWith('/404') &&
+        // /en/catalog/<slug> es noindex (contenido ES sin traducir); /en/catalog/ queda
+        !/\/en\/catalog\/.+/.test(page) &&
         !/\/(gabinetes|iluminacion|conductores|canalizacion|automycontrol|tierra|accesoriosind|transform|antiexplosivos|domicil|untratomuypositivo|politica[^/]*|copia-de[^/]*|sorteo[^/]*|coming-soon[^/]*)\/?$/.test(page),
     }),
   ],
