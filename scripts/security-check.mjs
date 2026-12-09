@@ -23,7 +23,7 @@
  */
 import tls from 'node:tls';
 import dns from 'node:dns/promises';
-import { execFileSync, execSync } from 'node:child_process';
+import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -304,6 +304,7 @@ async function checkLan() {
 
 // ---------- Checks repo ----------
 const REPO_SCAN_EXCLUDE = /(^|\/)(node_modules|dist|\.git|\.astro|\.browser-profile|\.playwright-cli|\.playwright-mcp)\//;
+const SCANNER_SELF = 'scripts/security-check.mjs';
 async function checkRepo() {
   let files;
   try {
@@ -311,7 +312,7 @@ async function checkRepo() {
   } catch { return add('repo-scan', 'Escaneo de secretos en repo', 'info', 'no es un repo git'); }
   const findings = [];
   for (const f of files) {
-    if (REPO_SCAN_EXCLUDE.test(f)) continue;
+    if (REPO_SCAN_EXCLUDE.test(f) || f === SCANNER_SELF) continue;
     const p = join(REPO_ROOT, f);
     try {
       if (statSync(p).size > 1024 * 1024) continue;
@@ -331,11 +332,13 @@ async function checkAudit() {
   if (!existsSync(join(REPO_ROOT, 'package-lock.json')))
     return add('npm-audit', 'npm audit', 'info', 'sin package-lock.json');
   try {
-    execFileSync('npm', ['audit', '--json'], { cwd: REPO_ROOT, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
+    execSync('npm audit --json', { cwd: REPO_ROOT, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
     add('npm-audit', 'npm audit', 'ok', '0 vulnerabilidades');
   } catch (e) {
     let v = {};
     try { v = JSON.parse(e.stdout || '{}').metadata?.vulnerabilities || {}; } catch { /* parse fail */ }
+    if (!Object.keys(v).length)
+      return add('npm-audit', 'npm audit', 'warn', `no se pudo ejecutar npm audit: ${e.message?.slice(0, 120)}`);
     const { critical = 0, high = 0 } = v;
     if (critical > 0) add('npm-audit', 'npm audit', 'fail', `${critical} critical, ${high} high`);
     else if (high > 0) add('npm-audit', 'npm audit', 'warn', `${high} high, ${v.moderate || 0} moderate`);

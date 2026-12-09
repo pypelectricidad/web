@@ -56,6 +56,7 @@ jobs:
           $WARNS
           
           Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          gh label create security-check --repo "$GITHUB_REPOSITORY" --color d93f0b --description "Security check findings" 2>/dev/null || true
           EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --label security-check --state open --json number --jq '.[0].number' || true)
           if [ -n "$EXISTING" ]; then
             gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
