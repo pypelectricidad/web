@@ -1,5 +1,4 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
@@ -20,7 +19,6 @@ export default defineConfig({
     '/en/catalog/copia-para-bornera-de-distribucion': '/en/catalog/caja-para-bornera-de-distribucion',
   },
   integrations: [
-    tailwind(),
     sitemap({
       filter: (page) =>
         !page.includes('/panel') &&

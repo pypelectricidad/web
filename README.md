@@ -4,8 +4,8 @@
 Sitio público de PyP Electricidad (catálogo, tienda, blog, stand) en Astro estático, desplegado en GitHub Pages con dominio propio (`pypelectricidad.com.ar`). Incluye un **panel interno de cola de cotizaciones** en `/panel` para convertir pedidos recibidos por WhatsApp en tickets con estado y responsable.
 
 ## Stack Tecnológico
-- Runtime / Lenguaje: Node.js 20+, JavaScript/TypeScript, Astro 4 (`output: 'static'`)
-- Estilos: Tailwind CSS 3 (`tailwind.config.mjs`, paleta `brand`/`steel`/`accent`)
+- Runtime / Lenguaje: Node.js 20+, JavaScript/TypeScript, Astro 7 (`output: 'static'`)
+- Estilos: Tailwind CSS 3 vía PostCSS (`postcss.config.mjs` + `tailwind.config.mjs`, paleta `brand`/`steel`/`accent`)
 - Panel interno: Alpine.js; backend intercambiable vía adaptador (`src/lib/panel/backend.js`)
 - Persistencia del panel (por prioridad de detección): PocketBase same-origin o `PUBLIC_PB_URL` → Supabase → demo localStorage
 

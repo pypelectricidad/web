@@ -328,6 +328,13 @@ async function checkRepo() {
 }
 
 // ---------- npm audit ----------
+// Advisories no explotables para este deploy (output: 'static' en GitHub Pages,
+// sin SSR/middleware/image-endpoint/dev-server en producción).
+// OJO: si se migra a SSR o se usa astro:assets con imágenes remotas, revisar.
+const AUDIT_ALLOWLIST = new Map([
+  ['GHSA-26w7-cxv4-gfx2', 'astro AVIF image optimization — requiere endpoint /_image (SSR) o imágenes remotas controladas por el atacante; sitio no usa astro:assets'],
+]);
+const SEV = { info: 0, low: 1, moderate: 2, high: 3, critical: 4 };
 async function checkAudit() {
   if (!existsSync(join(REPO_ROOT, 'package-lock.json')))
     return add('npm-audit', 'npm audit', 'info', 'sin package-lock.json');
@@ -335,14 +342,25 @@ async function checkAudit() {
     execSync('npm audit --json', { cwd: REPO_ROOT, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
     add('npm-audit', 'npm audit', 'ok', '0 vulnerabilidades');
   } catch (e) {
-    let v = {};
-    try { v = JSON.parse(e.stdout || '{}').metadata?.vulnerabilities || {}; } catch { /* parse fail */ }
-    if (!Object.keys(v).length)
+    let audit = {};
+    try { audit = JSON.parse(e.stdout || '{}'); } catch { /* parse fail */ }
+    const vulns = audit.vulnerabilities || {};
+    if (!Object.keys(vulns).length)
       return add('npm-audit', 'npm audit', 'warn', `no se pudo ejecutar npm audit: ${e.message?.slice(0, 120)}`);
-    const { critical = 0, high = 0 } = v;
-    if (critical > 0) add('npm-audit', 'npm audit', 'fail', `${critical} critical, ${high} high`);
-    else if (high > 0) add('npm-audit', 'npm audit', 'warn', `${high} high, ${v.moderate || 0} moderate`);
-    else add('npm-audit', 'npm audit', 'ok', `${v.moderate || 0} moderate, ${v.low || 0} low`);
+    // Recalcular severidad por paquete ignorando advisories allowlisted.
+    let critical = 0, high = 0, suppressed = 0;
+    for (const vuln of Object.values(vulns)) {
+      const remaining = (vuln.via || []).filter((x) =>
+        typeof x !== 'object' || !AUDIT_ALLOWLIST.has((x.url || '').split('/').pop()));
+      suppressed += (vuln.via || []).length - remaining.length;
+      const sev = remaining.reduce((m, x) => Math.max(m, SEV[x.severity] || 0), 0);
+      if (sev >= SEV.critical) critical++;
+      else if (sev >= SEV.high) high++;
+    }
+    const note = suppressed ? ` · ${suppressed} advisory allowlisted (sitio estático)` : '';
+    if (critical > 0) add('npm-audit', 'npm audit', 'fail', `${critical} critical, ${high} high${note}`);
+    else if (high > 0) add('npm-audit', 'npm audit', 'warn', `${high} high${note}`);
+    else add('npm-audit', 'npm audit', 'ok', `sin critical/high${note}`);
   }
 }
 

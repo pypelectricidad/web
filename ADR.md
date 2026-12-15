@@ -1,5 +1,25 @@
 # ADR.md
 
+## ADR-009: Upgrade Astro 4 → 7, Tailwind vía PostCSS, CAA y política de allowlist en npm audit
+- Fecha: 2026-12-15
+- Estado: Accepted
+
+### Contexto
+`npm audit` marcaba 1 critical + 7 high, todas remediadas solo con major upgrade. La mayoría era superficie SSR/middleware/image-endpoint (el sitio es `output: 'static'`), pero mantener el framework en una línea sin backports es riesgo creciente. Además, `security-check.mjs` (ver workflow `security-check.yml`) necesitaba una política para advisories no explotables sin silenciar el check, y el dominio no tenía CAA.
+
+### Decisión
+- **Astro 7.4.x**: upgrade directo 4→7. El codebase no usa content collections, `astro:transitions`, `Astro.glob` ni middleware → superficie de breaking changes nula. `vite` pineado a `8.4.3` vía `overrides` (el tarball de `8.4.4` 404eaba al instalar y además era release <7 días).
+- **Tailwind 3 vía PostCSS directo**: `@astrojs/tailwind` está abandonado (peers solo astro ^3–^5). Se reemplaza por `postcss.config.mjs` con `tailwindcss` + `autoprefixer` (nuevas devDependencies aprobadas por este ADR; no se suma `@tailwindcss/vite` porque exige Tailwind 4 y un config nuevo — riesgo visual innecesario).
+- **CAA en Cloudflare**: `0 issue` para `letsencrypt.org` (GitHub Pages), `pki.goog` y `ssl.com` (Universal SSL de CF para `webhook.`/`panel.` proxied). Cloudflare auto-agregó `issuewild`/`issue` extra para sus CAs (digicert, comodoca) — se conservan.
+- **Allowlist de advisories en `security-check.mjs`**: `AUDIT_ALLOWLIST` (por GHSA) suprime findings no explotables en sitio estático. Hoy solo `GHSA-26w7-cxv4-gfx2` (RCE en image optimization AVIF: requiere endpoint `/_image` SSR o imágenes remotas del atacante; el sitio no usa `astro:assets`). Regla: solo allowlistear con justificación escrita en el comentario; revisar la lista si se migra a SSR o se adopta `astro:assets`.
+
+### Consecuencias
+- (+) `npm audit` pasa de 10 (1 critical) a 4 moderate; el check semanal deja de ser ruido permanente y un FAIL vuelve a significar novedad real.
+- (+) Dominio restringido a CAs conocidas.
+- (+) Se reduce la dependencia de una integración muerta (`@astrojs/tailwind`).
+- (−) Formato del HTML emitido cambia levemente (whitespace/minificación de Astro 7) — verificado: DOM idéntico.
+- (−) La allowlist puede enmascarar el advisory si el contexto cambia (documentado en el comentario del código).
+
 ## ADR-008: Cierre de venta facturada/remitida con regla por condición de facturación
 - Fecha: 2026-11-25
 - Estado: Accepted — extiende la cadena de estados de ADR-003
