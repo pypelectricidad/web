@@ -27,9 +27,6 @@ const imgBase = `${rawBaseClean}images/`;
         <p class="mt-4 text-sm leading-relaxed text-slate-400">
           {t.footerDesc}
         </p>
-        <p class="mt-6 font-mono text-[10px] leading-relaxed text-slate-500">
-          {t.certScope}
-        </p>
       </div>
 
       <!-- Navegación -->
@@ -69,6 +66,9 @@ const imgBase = `${rawBaseClean}images/`;
       <div>
         <h3 class="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-brand-light">{t.certificacionesTitle}</h3>
         <img src={`${imgBase}sello-trinorma.png`} alt="ISO 9001, ISO 14001, ISO 45001 — Bureau Veritas Certification" class="mb-4 max-h-28 w-auto" />
+        <p class="mb-4 font-mono text-[10px] leading-relaxed text-slate-500">
+          {t.certScope}
+        </p>
         <div class="flex gap-3">
           <a href="https://www.facebook.com/pypelectricidadargentina" target="_blank" rel="noopener" class="flex h-8 w-8 items-center justify-center border border-brand/30 text-brand transition-colors hover:border-brand-light hover:text-brand-light" aria-label="Facebook">
             <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
