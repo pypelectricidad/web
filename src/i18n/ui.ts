@@ -56,7 +56,7 @@ export const translations = {
     derechos: 'All rights reserved.',
     certLine: 'Certified systems ISO 9001 · ISO 14001 · ISO 45001',
     certLegal: 'Our systems are certified according to ISO:9001, ISO:14001 and ISO:45001 by Bureau Veritas Certification.',
-    certScope: 'Scope: Integration, supply and sale of electrical panels. Document management of the execution and commissioning of electromechanical installation works. Sale of electrical materials. Automation of industrial systems at the facilities of P&P Electricidad S.R.L.',
+    certScope: 'Alcance: Integración, provisión y venta de tableros eléctricos. Gestión documental de la ejecución y de la puesta en marcha de obras de montajes electromecánicos. Venta de materiales eléctricos. Automatización de sistemas industriales en las instalaciones de P&P Electricidad S.R.L.',
     langLabel: 'EN',
     langAlt: 'ES',
   },
