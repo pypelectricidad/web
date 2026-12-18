@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { getAlternatePaths } from '../i18n/alternates';
 import Navidad from '../components/Navidad.astro';
+import AvisoVacaciones from '../components/AvisoVacaciones.astro';
 
 export interface Props {
   title?: string;
@@ -60,5 +61,6 @@ const alts = getAlternatePaths(path);
   <body>
     <slot />
     <Navidad />
+    <AvisoVacaciones />
   </body>
 </html>
